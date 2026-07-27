@@ -1,0 +1,58 @@
+---
+title: "Data Quality & Limitations"
+description: "Validation rules, documented corrections, and responsible interpretation."
+---
+
+## Validation Summary
+
+<div class="qa-grid">
+  <div><strong>780,360</strong><span>hourly PM2.5 rows reviewed</span></div>
+  <div><strong>31,399</strong><span>valid station-days retained</span></div>
+  <div><strong>8,488</strong><span>city-days analyzed</span></div>
+  <div><strong>1,925</strong><span>large-fire records analyzed</span></div>
+</div>
+
+## Rules Applied
+
+- Required at least 18 valid hourly readings before retaining a station-day.
+- Tested station-date-hour-pollutant keys for duplicates.
+- Checked PM2.5 values for negative concentrations.
+- Standardized NAPS station identifiers as text to preserve leading zeroes.
+- Matched weather to all 8,488 city-days.
+- Kept source values separate from corrected analytical values.
+
+## Documented Exceptions
+
+### Newfoundland and Labrador longitude
+
+One published large-fire longitude had an incorrect positive sign. The raw
+value was preserved, while the cleaned analytical longitude was corrected and
+documented so the record mapped to Newfoundland and Labrador rather than
+Central Asia.
+
+### 976 ug/m3 hourly PM2.5 reading
+
+The peak hourly value was retained because there was not enough evidence to
+silently delete it. It is flagged as a possible anomaly, and daily analyses use
+coverage rules and averages that reduce the influence of a single hourly value.
+
+## Interpretation Limits
+
+::: {.callout-warning appearance="simple"}
+The wildfire-context measure is a proximity and timing indicator. It does not
+model smoke transport, wind direction, atmospheric dispersion, or direct
+causation.
+:::
+
+- The study covers eight cities and three years, not every Canadian community.
+- Results depend on available NAPS station coverage.
+- ERA5 values are modelled city-level weather estimates rather than station
+  measurements.
+- Seasonal overlap can influence both wildfire and weather comparisons.
+- The 15 ug/m3 elevated-day threshold supports comparison and is not individual
+  medical guidance.
+
+Detailed decisions are recorded in the
+[data-quality log](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/docs/data_quality_log.md)
+and
+[initial audit](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/docs/initial_data_audit.md).

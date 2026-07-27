@@ -1,0 +1,55 @@
+---
+title: "Dashboard Walkthrough"
+description: "Six Power BI pages that move from national conditions to findings and recommendations."
+---
+
+The report is designed as a guided analytical story. Filters are reset to
+`All` in the portfolio images so that every page shows the full study scope.
+
+## 1. National Overview
+
+![National overview](powerbi/screenshots/01_national_overview.png){fig-alt="National overview dashboard with five KPIs, a monthly trend chart, city ranking bars, and a key observation."}
+
+Establishes the overall PM2.5 level, peak reading, large-fire volume, hectares
+burned, elevated city-days, monthly movement, and the relative ranking of the
+eight cities.
+
+## 2. Wildfire Proximity
+
+![Wildfire proximity comparison](powerbi/screenshots/02_wildfire_impact.png){fig-alt="Wildfire proximity dashboard comparing PM2.5 with and without nearby-fire context by city and month."}
+
+Compares city-days with nearby-fire context against other city-days. The page
+uses a 500 km and seven-day contextual window and clearly labels the result as
+an association rather than direct smoke attribution.
+
+## 3. Geographic Patterns
+
+![Geographic patterns](powerbi/screenshots/03_geographic_patterns.png){fig-alt="Two maps showing city PM2.5 levels and Canadian large-fire locations by year and burned area."}
+
+Places the eight analyzed cities beside 1,925 large-fire records. Users can
+filter fire year and fire-size range while comparing city-level PM2.5 markers
+with the national distribution of large fires.
+
+## 4. City and Seasonal Comparison
+
+![City and seasonal comparison](powerbi/screenshots/04_city_seasonal.png){fig-alt="City ranking and seasonal PM2.5 matrix with elevated-day KPIs and a threshold note."}
+
+Ranks cities by the share of days above 15 ug/m3 and compares winter, spring,
+summer, and fall averages. Edmonton and summer stand out, but the page keeps
+the threshold definition and scope visible.
+
+## 5. Weather Relationships
+
+![Weather relationships](powerbi/screenshots/05_weather_relationships.png){fig-alt="Weather dashboard comparing PM2.5 across wind, precipitation, and temperature bands."}
+
+Shows descriptive differences across wind-speed, precipitation, and temperature
+conditions. Higher wind and precipitation days had lower PM2.5 averages, while
+warm days overlapped with the wildfire season.
+
+## 6. Key Insights and Recommendations
+
+![Key insights](powerbi/screenshots/06_key_insights.png){fig-alt="Executive summary page with four findings, three recommendations, and analytical limitations."}
+
+Closes the report with actionable monitoring and communication recommendations
+while preserving the limitations needed for responsible interpretation.
+

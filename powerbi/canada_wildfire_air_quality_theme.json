@@ -1,0 +1,19 @@
+{
+  "name": "Canada Wildfire and Air Quality",
+  "dataColors": [
+    "#2463A6",
+    "#D85A3A",
+    "#2A9D8F",
+    "#E9B44C",
+    "#7A5195",
+    "#4D908E",
+    "#F9844A",
+    "#577590"
+  ],
+  "background": "#F7F9FA",
+  "foreground": "#1F2933",
+  "tableAccent": "#2463A6",
+  "good": "#2A9D8F",
+  "neutral": "#E9B44C",
+  "bad": "#D85A3A"
+}

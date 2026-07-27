@@ -1,0 +1,18 @@
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+    - dashboard.qmd
+    - methodology.qmd
+    - data-quality.qmd
+
+format:
+  html:
+    minimal: true
+    css: styles.css
+    include-before-body: _includes/header.html
+    include-after-body: _includes/footer.html
+
+execute:
+  freeze: auto

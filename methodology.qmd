@@ -1,0 +1,77 @@
+---
+title: "Methodology"
+description: "How public air-quality, wildfire, and weather data became a reproducible analytical model."
+---
+
+## Analytical Workflow
+
+<div class="pipeline">
+  <span>NAPS PM2.5</span>
+  <b>+</b>
+  <span>Fire records</span>
+  <b>+</b>
+  <span>Weather API</span>
+  <b>&rarr;</b>
+  <span>Power Query</span>
+  <b>&rarr;</b>
+  <span>PostgreSQL</span>
+  <b>&rarr;</b>
+  <span>Power BI</span>
+</div>
+
+## Source Data
+
+| Source | Grain | Role in the analysis |
+|---|---|---|
+| NAPS | Station-hour | PM2.5 observations and monitoring-station geography |
+| Canadian National Fire Database | Large-fire record | Location, report date, and hectares burned |
+| Open-Meteo ERA5 | City-day | Temperature, precipitation, and maximum wind speed |
+
+The analysis covers Calgary, Edmonton, Halifax, Montreal, Ottawa, Toronto,
+Vancouver, and Winnipeg from January 1, 2022 through December 31, 2024.
+
+## Excel and Power Query
+
+Excel supported the initial review and business-facing QA. Power Query combined
+the yearly NAPS exports, standardized types and station identifiers, joined
+station geography, created calendar fields, and produced station-day and
+city-day summaries for validation.
+
+## Python
+
+`python/download_weather.py` retrieves daily ERA5 estimates for the eight
+cities from the Open-Meteo archive API. The script records temperature,
+precipitation, and maximum 10 m wind speed in a reproducible city-day file.
+
+## PostgreSQL
+
+The database layer:
+
+1. Loads raw PM2.5, station, wildfire, and weather tables.
+2. Requires at least 18 valid hourly PM2.5 readings for a station-day.
+3. Aggregates retained station-days into city-day metrics.
+4. Calculates fire-to-city distance using the Haversine formula.
+5. Flags city-days with a large fire within 500 km on the same day or previous
+   seven days.
+6. Joins city-level daily weather and creates analysis bands.
+
+```sql
+CASE
+  WHEN valid_hour_count >= 18 THEN pm25_daily_avg
+  ELSE NULL
+END
+```
+
+## Power BI
+
+Power BI uses a shared date dimension, analytical fact tables, DAX measures,
+and consistent city/year filters. The report emphasizes comparison,
+traceability, and clear interpretation rather than unsupported causal claims.
+
+## Reproduction
+
+The complete execution order is available in the
+[repository README](https://github.com/muaazm281/canada-wildfire-air-quality-analysis#reproducing-the-analysis).
+Large public source files are intentionally excluded from Git and can be
+downloaded using the
+[source guide](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/docs/data_sources.md).

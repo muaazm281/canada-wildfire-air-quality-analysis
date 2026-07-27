@@ -1,0 +1,60 @@
+---
+pagetitle: "Canada Wildfire Smoke & Air Quality Analytics"
+description: "An end-to-end analysis of Canadian PM2.5, large fires, and weather from 2022 through 2024."
+page-layout: full
+title-block-style: none
+toc: false
+---
+
+```{=html}
+<section class="project-intro"><div class="content-wrap"><p class="eyebrow">END-TO-END DATA ANALYTICS PROJECT</p><h1>Canada Wildfire Smoke &amp; Air Quality Analytics</h1><p class="lead">How did PM2.5 vary across eight Canadian cities, and what patterns were associated with large-fire proximity, season, and weather?</p><div class="project-meta"><span>2022-2024</span><span>8 Canadian cities</span><span>8,488 city-days</span><span>780,360 hourly records</span></div><div class="project-actions"><a class="action-primary" href="https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/powerbi/Canada_Wildfire_Air_Quality_Dashboard_Portfolio.pdf">View dashboard PDF</a><a class="action-secondary" href="dashboard.html">Explore the analysis</a></div></div></section>
+```
+
+<div class="dashboard-cover">
+![National Power BI overview](powerbi/screenshots/01_national_overview.png){fig-alt="Power BI national overview showing five KPIs, monthly PM2.5 trends, city rankings, and a key observation."}
+</div>
+
+<div class="content-wrap">
+
+## The Problem
+
+Wildfire smoke can disrupt outdoor activity, public communication, and daily
+life across Canada. Air-quality, wildfire, and weather information is publicly
+available, but it is stored across separate systems and does not directly show
+which locations and periods experienced the greatest PM2.5 risk.
+
+This project integrates those sources into one analytical model and turns them
+into a six-page Power BI report for comparing cities, seasons, nearby-fire
+context, and weather conditions.
+
+## Headline Results
+
+```{=html}
+<div class="kpi-grid"><div class="kpi"><strong>10.18</strong><span>2023 average PM2.5</span></div><div class="kpi"><strong>17.57M ha</strong><span>Large-fire area in 2023</span></div><div class="kpi"><strong>91.5%</strong><span>Nearby-fire context difference</span></div><div class="kpi"><strong>12.69</strong><span>Edmonton three-year average</span></div></div>
+```
+
+::: {.callout-important appearance="simple"}
+City-days with at least one large fire reported within 500 km on the same day
+or during the previous seven days averaged **13.91 ug/m3 PM2.5**, compared with
+**7.26 ug/m3** on other city-days. This is an association, not direct smoke
+attribution.
+:::
+
+## What This Project Demonstrates
+
+```{=html}
+<div class="capability-grid"><div><h3>Data preparation</h3><p>Combined yearly files, standardized station identifiers, enforced data types, handled missing readings, and documented validation decisions.</p></div><div><h3>Analytical modelling</h3><p>Built PostgreSQL fact and dimension tables, daily coverage rules, geodesic proximity calculations, weather joins, and reusable SQL queries.</p></div><div><h3>Decision communication</h3><p>Designed Power BI pages for national trends, wildfire context, geographic risk, seasonal comparisons, weather relationships, and recommendations.</p></div></div>
+```
+
+## Project Deliverables
+
+| Deliverable | What it contains |
+|---|---|
+| [Power BI dashboard PDF](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/powerbi/Canada_Wildfire_Air_Quality_Dashboard_Portfolio.pdf) | Six polished report pages for portfolio review |
+| [Power BI report](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/powerbi/Canada_Wildfire_Air_Quality_Dashboard.pbix) | Interactive model, DAX measures, maps, slicers, and visuals |
+| [Excel analysis workbook](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/excel/Canada_Wildfire_Air_Quality_Analysis.xlsx) | Power Query preparation, validation, and pivot-table QA |
+| [SQL pipeline](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/sql/postgresql_transformations.sql) | Daily aggregations, analytical tables, and quality rules |
+| [Python weather collection](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/python/download_weather.py) | Reproducible Open-Meteo API extraction |
+| [Data-quality log](https://github.com/muaazm281/canada-wildfire-air-quality-analysis/blob/main/docs/data_quality_log.md) | Assumptions, corrections, anomaly handling, and limitations |
+
+</div>
